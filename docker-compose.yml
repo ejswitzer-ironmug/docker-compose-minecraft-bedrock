@@ -1,0 +1,15 @@
+services:
+  better-bedrock:
+    image: itzg/minecraft-bedrock-server
+    container_name: minecraft-better-bedrock
+    ports:
+      - "19142:19132/udp"
+    environment:
+      - EULA=TRUE
+      - SERVER_PORT=19132
+      - GAMEMODE=survival
+      - SERVER_NAME=better-bedrock
+      - MOTD=Das Better On Bedrock
+    volumes:
+      # attach the relative directory 'data' to the container's /data path
+      - ./data:/data
